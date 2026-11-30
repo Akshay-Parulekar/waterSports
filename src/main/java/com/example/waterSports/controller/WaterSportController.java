@@ -139,7 +139,11 @@ public class WaterSportController
         repoOrderDet.deleteById(id);
         status = 1;
 
-        repoActivityLog.save(new ActivityLog("<b style='color:red'> Watersport : DELETED ORDER SUBITEM </b> <br>" + getBillDetails(orderDet.getBillNo())));
+        String deletedItem = Helper.arrayActivity[orderDet.getIdActivity()-1]
+        + (orderDet.isBigRound() ? " (B) ":" ")
+        + orderDet.getPersons();
+
+        repoActivityLog.save(new ActivityLog("<b style='color:red'> Watersport : DELETED SUBITEM (" + deletedItem + ") </b> <br>" + getBillDetails(orderDet.getBillNo())));
 
         return status;
     }
@@ -237,6 +241,7 @@ public class WaterSportController
         str.append("CUS: " + order.getCustomerName() + "<br>");
         str.append("DAT: " + Helper.formatter.format(order.getDate()) + "<br>");
         str.append("REF: " + repoRef.findById(order.getIdRef()).get().getName() + "<br>");
+        str.append("OWN: " + repoRef.findById(repoRef.findById(order.getIdRef()).get().getIdOwner()).get().getName() + "<br>");
 
         str.append("<table><tr><th>ACTIVITY</th><th>QTY</th></tr>");
         for(OrderDetailsWaterSport orderDetails : repoOrderDet.findByBillNo(order.getBillNo()))

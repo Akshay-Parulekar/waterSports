@@ -220,6 +220,7 @@ public class ParasailingController
         str.append("CUS: " + order.getCustomerName() + "<br>");
         str.append("DAT: " + Helper.formatter.format(order.getDate()) + "<br>");
         str.append("REF: " + repoRef.findById(order.getIdRef()).get().getName() + "<br>");
+        str.append("OWN: " + repoRef.findById(repoRef.findById(order.getIdRef()).get().getIdOwner()).get().getName() + "<br>");
 
         str.append("<table><tr><th>ACTIVITY</th><th>QTY</th></tr>");
         str.append("<tr><td>" + (order.isBigRound() ? "Parasailing(B)":"Parasailing") + "</td>");
